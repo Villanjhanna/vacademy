@@ -101,27 +101,51 @@ a{color:inherit;}
   flex-direction:column;
 }
 .sidebar-head{
-  display:flex;align-items:center;gap:12px;
-  padding:2px 6px 22px;
+  display:block;
+  padding:4px 6px 22px;
   border-bottom:1px solid var(--border);
   margin-bottom:14px;
 }
+
 .brand-badge{
-  width:38px;height:38px;border-radius:10px;
-  background:var(--ink);color:var(--bg);
+  width:38px;height:38px;border-radius:11px;
+  background:radial-gradient(circle at 30% 25%, #3a3d45, var(--ink) 70%);
+  color:var(--gold);
   display:flex;align-items:center;justify-content:center;
   font-family:var(--font-mono);font-weight:700;font-size:12px;
   flex-shrink:0;
+  box-shadow:0 0 0 2px rgba(232,199,122,0.18);
 }
+
 .brand-name{font-weight:800;font-size:16px;letter-spacing:-.01em;}
 .brand-sub{font-size:11.5px;color:var(--ink-muted);margin-top:1px;}
-
+.brand-sub-standalone{
+  font-size:11.5px;
+  color:var(--ink-muted);
+  margin-top:6px;
+  line-height:1.35;
+}
+.brand-wordmark{
+  font-family:var(--font-mono);
+  font-weight:800;
+  font-size:26px;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  line-height:1;
+}
+.brand-va{
+  color:var(--gold);
+}
+.brand-wordmark::after{
+  content:"";
+}
 .step-nav{display:flex;flex-direction:column;gap:3px;}
 .step-nav-divider{height:1px;background:var(--border);margin:10px 6px;}
 .step-nav-item{
   display:flex;align-items:center;gap:11px;
   background:none;border:none;border-radius:9px;
   padding:10px 11px;
+    gap:12px;
   font-weight:600;font-size:13.5px;
   color:var(--ink);
   cursor:pointer;text-align:left;
@@ -131,6 +155,21 @@ a{color:inherit;}
 .step-nav-item.active{background:var(--ink);color:var(--gold);}
 .step-nav-item.locked{opacity:.45;cursor:not-allowed;}
 .step-icon{width:17px;height:17px;flex-shrink:0;color:var(--ink-muted);}
+.step-icon-chip{
+  width:28px;height:28px;
+  border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  background:var(--surface-2);
+  color:var(--ink-muted);
+}
+.step-nav-item.active .step-icon-chip{
+  color:inherit;
+}
+.step-icon{width:15px;height:15px;}
+.step-nav-item.active .step-icon-chip{
+  color:inherit; /* let categoryStyle's inline color win */
+}
 .step-nav-item.active .step-icon{color:var(--gold);}
 .step-label{flex:1;}
 .step-count{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);flex-shrink:0;}

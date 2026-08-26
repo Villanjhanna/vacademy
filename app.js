@@ -1,4 +1,4 @@
-var STORAGE_KEY = "vacademy_state_v2";
+var STORAGE_KEY = "vago_state_v2";
 
 var ICONS = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.7 2.7 0 015.2-1c.4.7.3 1.6-.3 2.1l-.9.8c-.6.5-1 1.2-1 2v.3"/><path d="M12 17h.01"/>',
@@ -117,6 +117,7 @@ var STEPS = [
   { id: "toolkit", label: "VA Toolkit", icon: "briefcase" },
   { id: "apply", label: "Application Tracker", icon: "send" }
 ];
+
 var STEP_LABEL = {};
 STEPS.forEach(function (s) { STEP_LABEL[s.id] = s.label; });
 STEP_LABEL.profile = "Profile";
@@ -605,12 +606,11 @@ function renderTopbar() {
 }
 
 function renderSidebar() {
-  return (
+  return (  
     '<aside class="sidebar">' +
       '<div class="sidebar-head">' +
-        '<div class="brand-badge">VA</div>' +
-        '<div><div class="brand-name">VAcademy</div><div class="brand-sub">Practice hub for aspiring VAs</div></div>' +
-      '</div>' +
+'<div class="brand-wordmark"><span class="brand-va">VA</span>GO</div>' +  '<div class="brand-sub-standalone">Practice hub for aspiring VAs</div>' +
+'</div>' +
       '<nav class="step-nav">' +
         STEPS.map(function (s) {
           var locked = s.id !== "dashboard" && !state.trackId;
@@ -688,7 +688,7 @@ function renderProfilePage() {
   return (
     '<div class="path-page">' +
       '<div class="id-card">' +
-        '<div class="id-tab"><span>VAcademy Trainee Card</span><span class="id-tab-dot"></span></div>' +
+        '<div class="id-tab"><span>VAGO Trainee Card</span><span class="id-tab-dot"></span></div>' +
         '<div class="id-body">' +
           '<div class="id-top">' +
             '<div class="id-photo avatar-' + avatarColor + '">' + (state.profileName ? '<span class="profile-avatar-initials">' + initials(state.profileName) + '</span>' : icon("user")) + '</div>' +
@@ -709,7 +709,7 @@ function renderProfilePage() {
           '</div>' +
        
 '<div class="id-footer">' +
-  '<div class="id-issuer">Issued by VAcademy<br>Practice Hub for Aspiring VAs</div>' +
+  '<div class="id-issuer">Issued by VAGO<br>Practice Hub for Aspiring VAs.</div>' +
   '<div class="id-barcode"></div>' +
   '</div>' +
         '</div>' +
@@ -2808,7 +2808,7 @@ function generateTraineeId() {
 
 function trainerId() {
   var base = (state.joinedAt || "20260101").replace(/-/g, "").slice(2, 6); // YYMM
-  return "VAC-" + base + "-" + (state.traineeId || generateTraineeId());
+  return "VAGO-" + (state.traineeId || generateTraineeId());
 }
 
 render();
